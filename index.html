@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="10:31 - Banda de rock de Frías, Santiago del Estero.">
+<title>10:31 | Rock de Frías</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #e00000;
+  --black: #000;
+  --white: #f5f5f5;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ENCABEZADO */
+
+header {
+  height: 85px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--red);
+  position: relative;
+  z-index: 5;
+  background: #000;
+}
+
+.logo-small {
+  width: 115px;
+  height: 65px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a:hover { color: var(--red); }
+
+/* FONDO E INSTRUMENTOS */
+
+.stage {
+  position: relative;
+  min-height: 850px;
+  padding: 30px 5% 60px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #100000 0%, #050505 48%, #000 80%);
+  z-index: -3;
+}
+
+.instrument {
+  position: absolute;
+  z-index: -1;
+  color: var(--red);
+  opacity: .78;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guitar-left {
+  width: 250px;
+  left: -35px;
+  top: 80px;
+  transform: rotate(-13deg);
+}
+
+.guitar-right {
+  width: 240px;
+  right: -25px;
+  top: 95px;
+  transform: rotate(12deg);
+}
+
+.keyboard {
+  width: 310px;
+  left: 12%;
+  top: 230px;
+  transform: rotate(-12deg);
+}
+
+.drums {
+  width: 340px;
+  right: 24%;
+  top: 120px;
+}
+
+.microphone {
+  width: 130px;
+  right: 4%;
+  top: 340px;
+  transform: rotate(8deg);
+}
+
+/* LOGO CENTRAL */
+
+.main-logo {
+  display: block;
+  width: min(480px, 80%);
+  height: 280px;
+  object-fit: contain;
+  margin: 0 auto 5px;
+  position: relative;
+  z-index: 1;
+}
+
+/* PANEL DESLIZANTE */
+
+.panel {
+  position: relative;
+  z-index: 2;
+  width: min(850px, 100%);
+  min-height: 240px;
+  margin: 0 auto;
+  background: #000;
+  border: 2px solid var(--red);
+  border-radius: 12px;
+  padding: 30px 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: none;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  animation: appear .35s ease;
+}
+
+.slide.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide h2 {
+  font-size: 28px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.slide p {
+  color: #ddd;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+.red { color: var(--red); }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.arrow:hover { color: var(--red); }
+.prev { left: 15px; }
+.next { right: 15px; }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #555;
+  border: none;
+  cursor: pointer;
+}
+
+.dot.active { background: var(--red); }
+
+/* CONTENIDO DE INTEGRANTES */
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.member {
+  border: 1px solid var(--red);
+  padding: 10px;
+  background: #080808;
+}
+
+.member img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+}
+
+.member h3 {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.member p {
+  font-size: 13px;
+  margin: 3px 0;
+}
+
+/* FECHAS */
+
+.event {
+  border: 1px solid var(--red);
+  padding: 17px;
+  margin: 12px 0;
+  background: #080808;
+}
+
+.event strong {
+  color: var(--red);
+  font-size: 24px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ENLACES */
+
+.social-link {
+  display: inline-block;
+  color: white;
+  border: 1px solid var(--red);
+  padding: 14px 25px;
+  text-decoration: none;
+  margin-top: 15px;
+  letter-spacing: 2px;
+}
+
+.social-link:hover {
+  background: var(--red);
+}
+
+/* PIE */
+
+footer {
+  border-top: 2px solid var(--red);
+  text-align: center;
+  padding: 25px 10px;
+  color: #aaa;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+footer img {
+  width: 65px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* CELULARES */
+
+@media(max-width:700px) {
+  header {
+    height: auto;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .logo-small { height: 55px; }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a { font-size: 10px; }
+
+  .stage {
+    min-height: 850px;
+    padding: 20px 4% 40px;
+  }
+
+  .main-logo {
+    height: 210px;
+    width: 90%;
+  }
+
+  .panel {
+    padding: 35px 38px;
+    min-height: 280px;
+  }
+
+  .slide h2 {
+    font-size: 21px;
+    letter-spacing: 3px;
+  }
+
+  .slide p { font-size: 14px; }
+
+  .arrow { font-size: 30px; }
+  .prev { left: 3px; }
+  .next { right: 3px; }
+
+  .members { grid-template-columns: repeat(2, 1fr); }
+
+  .member img { height: 100px; }
+
+  .keyboard { left: -80px; }
+  .drums { right: -100px; }
+  .guitar-left { left: -100px; }
+  .guitar-right { right: -110px; }
+  .microphone { right: -30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo-small" src="fotos/logo.png" alt="Logo 10:31">
+
+  <nav>
+    <a href="#inicio">INICIO</a>
+    <a href="#historia">HISTORIA</a>
+    <a href="#integrantes">INTEGRANTES</a>
+    <a href="#fechas">FECHAS</a>
+    <a href="#musica">MÚSICA</a>
+    <a href="https://www.instagram.com/1031.rck/" target="_blank">SEGUINOS</a>
+  </nav>
+</header>
+
+<main class="stage" id="inicio">
+
+<!-- INSTRUMENTOS DECORATIVOS -->
+<svg class="instrument guitar-left" viewBox="0 0 220 450">
+  <path d="M105 25 L105 190 M90 25 L120 25 L120 190"/>
+  <path d="M90 30 L120 30 M90 45 L120 45 M90 60 L120 60 M90 75 L120 75 M90 90 L120 90 M90 105 L120 105 M90 120 L120 120 M90 135 L120 135 M90 150 L120 150 M90 165 L120 165"/>
+  <path d="M105 190 C60 175 35 210 50 250 C10 290 35 360 85 350 C110 390 180 370 170 310 C205 265 175 200 130 210 L105 190Z"/>
+  <path d="M75 240 L145 240 M70 260 L150 260 M70 280 L150 280"/>
+  <circle cx="95" cy="300" r="6"/><circle cx="130" cy="300" r="6"/>
+</svg>
+
+<svg class="instrument guitar-right" viewBox="0 0 220 450">
+  <path d="M105 25 L105 190 M90 25 L120 25 L120 190"/>
+  <path d="M90 45 L120 45 M90 65 L120 65 M90 85 L120 85 M90 105 L120 105 M90 125 L120 125 M90 145 L120 145"/>
+  <path d="M105 190 C60 175 35 210 50 250 C10 290 35 360 85 350 C110 390 180 370 170 310 C205 265 175 200 130 210 L105 190Z"/>
+  <path d="M75 240 L145 240 M70 260 L150 260 M70 280 L150 280"/>
+</svg>
+
+<svg class="instrument keyboard" viewBox="0 0 400 150">
+  <path d="M10 20 L370 20 L390 130 L30 130 Z"/>
+  <path d="M30 25 L370 25 M30 130 L390 130"/>
+  <path d="M55 25 L55 95 M85 25 L85 95 M115 25 L115 95 M145 25 L145 95 M175 25 L175 95 M205 25 L205 95 M235 25 L235 95 M265 25 L265 95 M295 25 L295 95 M325 25 L325 95 M355 25 L355 95"/>
+  <path d="M75 25 L75 65 M105 25 L105 65 M165 25 L165 65 M195 25 L195 65 M225 25 L225 65 M285 25 L285 65 M315 25 L315 65"/>
+</svg>
+
+<svg class="instrument drums" viewBox="0 0 400 300">
+  <ellipse cx="200" cy="80" rx="65" ry="22"/>
+  <path d="M135 80 L135 170 Q200 200 265 170 L265 80"/>
+  <ellipse cx="200" cy="170" rx="65" ry="22"/>
+  <circle cx="200" cy="235" r="58"/>
+  <circle cx="200" cy="235" r="45"/>
+  <path d="M200 177 L200 293 M130 170 L100 280 M270 170 L300 280"/>
+  <path d="M45 55 L155 55 M245 55 L355 55"/>
+  <ellipse cx="100" cy="50" rx="55" ry="12"/>
+  <ellipse cx="300" cy="50" rx="55" ry="12"/>
+  <path d="M100 62 L100 180 M300 62 L300 180"/>
+</svg>
+
+<svg class="instrument microphone" viewBox="0 0 120 300">
+  <rect x="35" y="10" width="50" height="100" rx="24"/>
+  <path d="M45 30 L75 30 M40 45 L80 45 M40 60 L80 60 M40 75 L80 75 M40 90 L80 90"/>
+  <path d="M60 110 L60 180 M35 180 Q60 210 85 180 M60 210 L60 270 M30 270 L90 270"/>
+</svg>
+
+<!-- LOGO GRANDE -->
+<img class="main-logo" src="fotos/logo.png" alt="10:31">
+
+<!-- PANEL CENTRAL -->
+<div class="panel" id="slider">
+
+  <button class="arrow prev" onclick="changeSlide(-1)" aria-label="Anterior">‹</button>
+  <button class="arrow next" onclick="changeSlide(1)" aria-label="Siguiente">›</button>
+
+  <article class="slide active">
+    <h2>10:31</h2>
+    <p>Somos una banda de rock de <span class="red">Frías, Santiago del Estero</span>.</p>
+    <p>Seis músicos unidos por la música y las ganas de compartir nuestro sonido.</p>
+  </article>
+
+  <article class="slide" id="historia">
+    <h2>EL COMIENZO</h2>
+    <p>10:31 nació en el Profesorado de Música ESPEA N.º 2.</p>
+    <p>Sus integrantes coincidieron mientras buscaban formar una banda. Lo que comenzó como un encuentro de músicos fue creciendo hasta convertirse en un proyecto de seis integrantes.</p>
+  </article>
+
+  <article class="slide" id="integrantes">
+    <h2>INTEGRANTES</h2>
+    <p>Seis músicos, un mismo proyecto.</p>
+
+    <div class="members">
+      <div class="member">
+        <img src="fotos/santiago.jpg" alt="Santiago Puentes">
+        <h3>Santiago Puentes</h3>
+        <p>Guitarra rítmica</p>
+      </div>
+
+      <div class="member">
+        <img src="fotos/ivan.jpg" alt="Iván Fagonza">
+        <h3>Iván Fagonza</h3>
+        <p>Bajo</p>
+      </div>
+
+      <div class="member">
+        <img src="fotos/silvio.jpg" alt="Silvio Fernández">
+        <h3>Silvio Fernández</h3>
+        <p>Batería</p>
+      </div>
+
+      <div class="member">
+        <img src="fotos/lucho.jpg" alt="Luis Lucho Acosta">
+        <h3>Luis “Lucho” Acosta</h3>
+        <p>Teclados</p>
+      </div>
+
+      <div class="member">
+        <img src="fotos/quimey.jpg" alt="Quimey Pajón">
+        <h3>Quimey Pajón</h3>
+        <p>Voz</p>
+      </div>
+
+      <div class="member">
+        <img src="fotos/fabrizio.jpg" alt="Fabrizio Lucero">
+        <h3>Fabrizio Lucero</h3>
+        <p>Guitarra líder</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="fechas">
+    <h2>PRÓXIMAS FECHAS</h2>
+
+    <div class="event">
+      <strong>08.01.2027</strong>
+      <h3>Frías Rock Festival 2027</h3>
+      <p>Junto a Mórfosis, Monseñor Terrenal y Monkys.</p>
+    </div>
+
+    <div class="event">
+      <strong>17.10.2026</strong>
+      <h3>Primera presentación</h3>
+      <p>El Bodegón Cultural · Tucumán 150 · Frías.</p>
+    </div>
+  </article>
+
+  <article class="slide" id="musica">
+    <h2>MÚSICA</h2>
+    <p>Próximamente vas a encontrar acá nuestros temas, grabaciones y videos.</p>
+    <p class="red">10:31 · Rock de Frías</p>
+  </article>
+
+  <article class="slide">
+    <h2>SEGUINOS</h2>
+    <p>Enterate de nuestras novedades, fotos y próximas presentaciones.</p>
+    <a class="social-link" href="https://www.instagram.com/1031.rck/" target="_blank">@1031.rck</a>
+  </article>
+
+</div>
+
+<div class="dots" id="dots"></div>
+
+</main>
+
+<footer>
+  <img src="fotos/logo.png" alt="10:31">
+  <p>ROCK DE FRÍAS, SANTIAGO DEL ESTERO</p>
+  <br>
+  <p>© 2026 · 10:31</p>
+</footer>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+let currentSlide = 0;
+
+slides.forEach((slide, index) => {
+  const dot = document.createElement("button");
+  dot.className = "dot" + (index === 0 ? " active" : "");
+  dot.setAttribute("aria-label", "Ir a sección " + (index + 1));
+  dot.addEventListener("click", () => showSlide(index));
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentSlide);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentSlide);
+  });
+}
+
+function changeSlide(direction) {
+  showSlide(currentSlide + direction);
+}
+
+/* DESLIZAR CON EL DEDO EN CELULARES */
+let startX = 0;
+const slider = document.getElementById("slider");
+
+slider.addEventListener("touchstart", event => {
+  startX = event.changedTouches[0].screenX;
+}, {passive:true});
+
+slider.addEventListener("touchend", event => {
+  const endX = event.changedTouches[0].screenX;
+  const distance = endX - startX;
+
+  if (Math.abs(distance) > 60) {
+    changeSlide(distance < 0 ? 1 : -1);
+  }
+}, {passive:true});
+</script>
+
+</body>
+</html>
